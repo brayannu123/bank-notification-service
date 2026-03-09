@@ -1,0 +1,38 @@
+# --- Node.js ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.env
+.env.local
+
+# --- Terraform ---
+# Archivos de estado (¡MUY IMPORTANTE!)
+*.tfstate
+*.tfstate.backup
+*.tfvars
+*.tfvars.json
+
+# Directorio de módulos y plugins
+.terraform/
+
+# Archivos de plan
+*.tfplan
+
+# Archivos de log
+crash.log
+crash.*.log
+
+# CLI y archivos de usuario
+.terraform.rc
+terraform.rc
+.terraform.lock.hcl
+terraform.tfstate
+
+dist/
+terraform/zips/
+terraform/.terraform/
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+terraform/.terraform.lock.hcl
