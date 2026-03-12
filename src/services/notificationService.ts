@@ -12,7 +12,15 @@ export class NotificationService {
   async processNotification(message: NotificationMessage) {
     const template = await this.templateProvider.getTemplate(message.type);
 
-    const html = template.replace('{{fullName}}', message.data.fullName || '');
+    let html = template.replace('{{fullName}}', message.data.fullName || '');
+
+    if (message.type !== 'WELCOME') {
+      html = html.replace('{{date}}', message.data.date || '');
+    }
+
+    if (message.type === 'REPORT.ACTIVITY') {
+      html = html.replace('{{downloadUrl}}', message.data.downloadUrl || '');
+    }
 
     await this.emailProvider.sendEmail({
       to: message.data.email,
